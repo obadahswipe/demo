@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI — Gulf Region Intelligence Advertising</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F0D060;
+    --gold-pale: rgba(212,175,55,0.15);
+    --cyan: #00E5FF;
+    --cyan-pale: rgba(0,229,255,0.12);
+    --bg-deep: #030712;
+    --bg-mid: #0A1020;
+    --bg-card: rgba(255,255,255,0.035);
+    --bg-card-hover: rgba(255,255,255,0.065);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-border-gold: rgba(212,175,55,0.3);
+    --text-primary: #F0EEE8;
+    --text-muted: rgba(240,238,232,0.55);
+    --text-dim: rgba(240,238,232,0.3);
+    --red-accent: #FF4C6A;
+    --green-accent: #00D68F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── ANIMATED BACKGROUND ── */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg-layer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(212,175,55,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0,229,255,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(212,175,55,0.04) 0%, transparent 60%);
+  }
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* ── LAYOUT ── */
+  .page { position: relative; z-index: 1; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 100px 0; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    background: rgba(3,7,18,0.6);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute;
+    top: 50%;
+    right: -10%;
+    transform: translateY(-50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.07) 0%, transparent 70%);
+    border: 1px solid rgba(212,175,55,0.1);
+    animation: orb-pulse 6s ease-in-out infinite;
+  }
+  .hero-orb::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,175,55,0.07);
+    animation: orb-pulse 6s ease-in-out infinite reverse;
+  }
+  @keyframes orb-pulse {
+    0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+    50% { transform: translateY(-50%) scale(1.05); opacity: 0.7; }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold-pale);
+    border: 1px solid var(--glass-border-gold);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    animation: fadeSlideUp 0.8s ease forwards;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+    animation: fadeSlideUp 0.9s ease 0.1s both;
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+    animation: fadeSlideUp 1s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 56px;
+    animation: fadeSlideUp 1.1s ease 0.3s both;
+  }
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .hero-divider {
+    width: 1px;
+    background: var(--glass-border);
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    animation: fadeSlideUp 1.2s ease 0.4s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #B8960C);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(212,175,55,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(212,175,55,0.4);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 15px 32px;
+    border-radius: 100px;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── GLASS CARD ── */
+  .glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    transition: all 0.4s;
+  }
+  .glass-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(212,175,55,0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,175,55,0.05);
+  }
+  .glass-card-gold {
+    background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.03) 100%);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 20px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ── SERVICES SECTION ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+  .service-card {
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 24px;
+    background: var(--gold-pale);
+    border: 1px solid rgba(212,175,55,0.2);
+  }
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--gold-light);
+    background: var(--gold-pale);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 100px;
+    padding: 4px 12px;
+  }
+
+  /* ── GULF FOCUS ── */
+  .gulf-section {
+    background: linear-gradient(135deg, rgba(212,175,55,0.04) 0%, rgba(0,229,255,0.02) 100%);
+    border-top: 1px solid rgba(212,175,55,0.1);
+    border-bottom: 1px solid rgba(212,175,55,0.1);
+  }
+  .countries-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .country-card {
+    padding: 24px 16px;
+    text-align: center;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s;
+  }
+  .country-card:hover {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+    transform: translateY(-6px);
+  }
+  .country-flag { font-size: 36px; margin-bottom: 10px; }
+  .country-name { font-size: 13px; font-weight: 600; font-family: 'Syne', sans-serif; margin-bottom: 4px; }
+  .country-pop { font-size: 11px; color: var(--text-muted); }
+  .country-spend {
+    font-size: 11px;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* ── CHARTS SECTION ── */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .chart-card {
+    padding: 36px;
+  }
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .chart-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-full .chart-wrap { height: 320px; }
+
+  /* ── ROI TABLE ── */
+  .roi-section-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+  .roi-big-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 88px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .roi-context { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+  .roi-table-wrap {
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+  }
+  .roi-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .roi-table thead tr {
+    background: rgba(212,175,55,0.08);
+  }
+  .roi-table th {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 18px 24px;
+    text-align: left;
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+  }
+  .roi-table td {
+    padding: 18px 24px;
+    font-size: 14px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .roi-table tbody tr:last-child td { border-bottom: none; }
+  .roi-table tbody tr {
+    transition: background 0.2s;
+  }
+  .roi-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+  .roi-positive { color: var(--green-accent); font-weight: 600; }
+  .roi-negative { color: var(--red-accent); font-weight: 600; }
+  .roi-neutral { color: var(--gold-light); font-weight: 600; }
+
+  /* ── OPPORTUNITY COST ── */
+  .opp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 60px;
+  }
+  .opp-card {
+    padding: 36px 28px;
+    position: relative;
+  }
+  .opp-year {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .opp-loss {
+    font-family: 'Syne', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--red-accent);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .opp-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .opp-bar {
+    height: 4px;
+    background: rgba(255,76,106,0.15);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .opp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red-accent), #FF8FA3);
+    border-radius: 100px;
+    transition: width 1.5s ease;
+  }
+
+  /* ── PRICING ── */
+  .pricing-intro {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 60px;
+  }
+  .pricing-toggle {
+    display: inline-flex;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 4px;
+    margin-bottom: 56px;
+    gap: 0;
+  }
+  .toggle-btn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 28px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.3s;
+  }
+  .toggle-btn.active {
+    background: linear-gradient(135deg, var(--gold), #B8960C);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .pricing-card {
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card.featured {
+    background: linear-gradient(160deg, rgba(212,175,55,0.1) 0%, rgba(212,175,55,0.04) 100%);
+    border-color: rgba(212,175,55,0.35) !important;
+  }
+  .pricing-popular {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #000;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+  .pricing-tier {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .pricing-price {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .price-currency {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+  .price-period {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .pricing-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    line-height: 1.6;
+    min-height: 52px;
+  }
+  .pricing-divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin-bottom: 28px;
+  }
+  .pricing-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .pricing-feature.included { color: var(--text-primary); }
+  .feature-check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .feature-check.yes {
+    background: rgba(0,214,143,0.15);
+    color: var(--green-accent);
+    border: 1px solid rgba(0,214,143,0.25);
+  }
+  .feature-check.no {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-dim);
+    border: 1px solid var(--glass-border);
+  }
+  .pricing-cta {
+    width: 100%;
+    margin-top: 32px;
+    padding: 15px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .pricing-cta.primary-cta {
+    background: linear-gradient(135deg, var(--gold), #B8960C);
+    color: #000;
+    border: none;
+    box-shadow: 0 8px 32px rgba(212,175,55,0.3);
+  }
+  .pricing-cta.primary-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(212,175,55,0.45);
+  }
+  .pricing-cta.outline-cta {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+  }
+  .pricing-cta.outline-cta:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── ADD-ONS ── */
+  .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .addon-card {
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .addon-icon { font-size: 32px; margin-bottom: 12px; }
+  .addon-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .addon-price {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .addon-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .why-metric {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s;
+  }
+  .why-metric:hover { border-color: rgba(212,175,55,0.25); }
+  .why-metric-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--gold-pale);
+    flex-shrink: 0;
+  }
+  .why-metric-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  .why-metric-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── PROCESS ── */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .process-step {
+    text-align: center;
+    padding: 20px 16px;
+    position: relative;
+  }
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--bg-mid);
+    border: 2px solid rgba(212,175,55,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+  .process-step:hover .step-num {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    transform: scale(1.1);
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .step-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+  .testimonial-card {
+    padding: 32px 28px;
+  }
+  .testimonial-quote {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-family: 'Syne', sans-serif;
+  }
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--gold-pale);
+    border: 1px solid rgba(212,175,55,0.2);
+  }
+  .author-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .author-role { font-size: 12px; color: var(--text-muted); }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    text-align: center;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-cta-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .footer-cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-cta-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin: 48px auto 0;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-item {
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+  }
+  .contact-item-icon { font-size: 22px; margin-bottom: 8px; }
+  .contact-item-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-item-val { font-size: 15px; font-weight: 600; color: var(--gold-light); }
+
+  /* ── FOOTER BAR ── */
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy { font-size: 13px; color: var(--text-muted); }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table-wrap {
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    margin-top: 60px;
+  }
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th {
+    background: rgba(212,175,55,0.06);
+    padding: 20px 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: left;
+    border-bottom: 1px solid rgba(212,175,55,0.12);
+  }
+  .compare-table th.highlight { color: var(--gold); }
+  .compare-table td {
+    padding: 16px 24px;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .compare-table td.highlight { color: var(--text-primary); font-weight: 500; }
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+  .compare-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+  .vs-badge {
+    display: inline-block;
+    background: rgba(0,214,143,0.15);
+    color: var(--green-accent);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: 8px;
+    border: 1px solid rgba(0,214,143,0.25);
+  }
+  .vs-badge.bad {
+    background: rgba(255,76,106,0.1);
+    color: var(--red-accent);
+    border-color: rgba(255,76,106,0.2);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .charts-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 32px; }
+    .countries-grid { grid-template-columns: repeat(3, 1fr); }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .opp-grid { grid-template-columns: 1fr; }
+    .addons-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .hero-orb { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-layer">
+  <div class="bg-grid"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <div>
+      <div class="nav-logo">NEXUS AI</div>
+      <div class="nav-badge">Gulf Intelligence Advertising</div>
+    </div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#roi">ROI</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        AI-Powered Advertising · Gulf Region Specialists
+      </div>
+      <h1 class="hero-title">
+        Turn AI Precision<br>Into <span>Gulf Revenue</span>
+      </h1>
+      <p class="hero-sub">
+        We deploy intelligent, data-driven advertising campaigns that reach the right audience in Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, and Oman — maximizing your ROI through machine learning.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">4.8×</span>
+          <span class="hero-stat-label">Average ROI</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div>
+          <span class="hero-stat-num">$2.1B</span>
+          <span class="hero-stat-label">Ad Spend Managed</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div>
+          <span class="hero-stat-num">340+</span>
+          <span class="hero-stat-label">Gulf Clients</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div>
+          <span class="hero-stat-num">98%</span>
+          <span class="hero-stat-label">Retention Rate</span>
+        </div>
+      </div>
+      <div class="hero-cta-group">
+        <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Pricing Plans</button>
+        <button class="btn-outline" onclick="document.getElementById('roi').scrollIntoView({behavior:'smooth'})">See ROI Analysis</button>
+      </div>
+    </div>
+    <div class="hero-orb"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">AI-Powered Ad<br>Services Portfolio</h2>
+        <p class="section-sub">Every service is powered by proprietary machine-learning models trained specifically on Gulf consumer behavior and market dynamics.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="glass-card service-card">
+          <div class="service-icon">🧠</div>
+          <div class="service-name">AI Audience Targeting</div>
+          <div class="service-desc">Our ML algorithms analyze 200+ behavioral signals to identify and reach your highest-value audience segments across the Gulf with unprecedented precision.</div>
+          <div class="service-tags">
+            <span class="tag">Lookalike Modeling</span>
+            <span class="tag">Intent Signals</span>
+            <span class="tag">Real-Time Bidding</span>
+          </div>
+        </div>
+        <div class="glass-card service-card">
+          <div class="service-icon">📱</div>
+          <div class="service-name">Social Media Intelligence</div>
+          <div class="service-desc">Automated, multi-platform campaigns across Instagram, Snapchat, TikTok, and X/Twitter — optimized by AI for Gulf-specific social behavior patterns.</div>
+          <div class="service-tags">
+            <span class="tag">Snapchat GCC</span>
+            <span class="tag">TikTok MENA</span>
+            <span class="tag">Meta Ads</span>
+          </div>
+        </div>
+        <div class="glass-card service-card">
+          <div class="service-icon">🔍</div>
+          <div class="service-name">Search & Performance</div>
+          <div class="service-desc">Capture high-intent buyers with AI-optimized Google and Bing campaigns, including Arabic keyword intelligence and bid strategy automation.</div>
+          <div class="service-tags">
+            <span class="tag">Arabic SEO</span>
+            <span class="tag">Smart Bidding</span>
+            <span class="tag">Quality Score AI</span>
+          </div>
+        </div>
+        <div class="glass-card service-card">
+          <div class="service-icon">🎯</div>
+          <div class="service-name">Programmatic Display</div>
+          <div class="service-desc">Real-time programmatic buying across 50,000+ Gulf premium publisher sites with dynamic creative optimization and brand safety enforcement.</div>
+          <div class="service-tags">
+            <span class="tag">DSP Management</span>
+            <span class="tag">DCO</span>
+            <span class="tag">Viewability AI</span>
+          </div>
+        </div>
+        <div class="glass-card service-card">
+          <div class="service-icon">📊</div>
+          <div class="service-name">Predictive Analytics</div>
+          <div class="service-desc">Real-time dashboards powered by AI forecasting — predict campaign performance, budget pacing, and customer lifetime value before you spend a dirham.</div>
+          <div class="service-tags">
+            <span class="tag">LTV Prediction</span>
+            <span class="tag">Churn Modeling</span>
+            <span class="tag">Attribution AI</span>
+          </div>
+        </div>
+        <div class="glass-card service-card">
+          <div class="service-icon">🌐</div>
+          <div class="service-name">Cross-Border Campaigns</div>
+          <div class="service-desc">Seamlessly run coordinated campaigns across all six GCC nations with localized creative, currency targeting, and cultural compliance built in.</div>
+          <div class="service-tags">
+            <span class="tag">6 GCC Markets</span>
+            <span class="tag">Multi-Currency</span>
+            <span class="tag">AR/EN Creative</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GULF FOCUS -->
+  <section class="gulf-section" id="gulf">
+    <div class="container">
+      <div class="reveal" style="text-align:center; max-width:640px; margin:0 auto 20px;">
+        <div class="section-label">Our Territory</div>
+        <h2 class="section-title">Why the Gulf?</h2>
+        <p class="section-sub">The GCC is the world's fastest-growing digital advertising market — and most agencies don't understand it. We do.</p>
+      </div>
+      <div class="countries-grid reveal">
+        <div class="country-card">
+          <div class="country-flag">🇸🇦</div>
+          <div class="country-name">Saudi Arabia</div>
+          <div class="country-pop">36M Population</div>
+          <div class="country-spend">$3.8B Ad Market</div>
+        </div>
+        <div class="country-card">
+          <div class="country-flag">🇦🇪</div>
+          <div class="country-name">UAE</div>
+          <div class="country-pop">9.9M Population</div>
+          <div class="country-spend">$1.4B Ad Market</div>
+        </div>
+        <div class="country-card">
+          <div class="country-flag">🇶🇦</div>
+          <div class="country-name">Qatar</div>
+          <div class="country-pop">2.9M Population</div>
+          <div class="country-spend">$520M Ad Market</div>
+        </div>
+        <div class="country-card">
+          <div class="country-flag">🇰🇼</div>
+          <div class="country-name">Kuwait</div>
+          <div class="country-pop">4.3M Population</div>
+          <div class="country-spend">$410M Ad Market</div>
+        </div>
+        <div class="country-card">
+          <div class="country-flag">🇧🇭</div>
+          <div class="country-name">Bahrain</div>
+          <div class="country-pop">1.5M Population</div>
+          <div class="country-spend">$185M Ad Market</div>
+        </div>
+        <div class="country-card">
+          <div class="country-flag">🇴🇲</div>
+          <div class="country-name">Oman</div>
+          <div class="country-pop">4.5M Population</div>
+          <div class="country-spend">$230M Ad Market</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE CHARTS -->
+  <section id="performance">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Data & Results</div>
+        <h2 class="section-title">Performance That<br>Speaks for Itself</h2>
+        <p class="section-sub">Real results from real campaigns. Our AI consistently outperforms traditional agency benchmarks across every metric that matters.</p>
+      </div>
+      <div class="charts-grid reveal">
+        <div class="glass-card chart-card">
+          <div class="chart-title">ROI Comparison: NEXUS AI vs. Traditional Agency</div>
+          <div class="chart-sub">Average return per $1,000 ad spend across client industries</div>
+          <div class="chart-wrap">
+            <canvas id="roiBarChart"></canvas>
+          </div>
+        </div>
+        <div class="glass-card chart-card">
+          <div class="chart-title">Gulf Digital Ad Spend Growth (2021–2026E)</div>
+          <div class="chart-sub">Total GCC digital advertising market in USD billions</div>
+          <div class="chart-wrap">
+            <canvas id="marketGrowthChart"></canvas>
+          </div>
+        </div>
+        <div class="glass-card chart-card">
+          <div class="chart-title">Cost Per Acquisition: AI vs. Manual Campaigns</div>
+          <div class="chart-sub">Lower CPA = more customers per dollar. Indexed to 100 = traditional baseline</div>
+          <div class="chart-wrap">
+            <canvas id="cpaChart"></canvas>
+          </div>
+        </div>
+        <div class="glass-card chart-card">
+          <div class="chart-title">Client Revenue Growth Over 12 Months</div>
+          <div class="chart-sub">Average cumulative revenue lift for clients on our Growth & Enterprise plans</div>
+          <div class="chart-wrap">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width platform breakdown -->
+      <div class="glass-card chart-card chart-full reveal" style="margin-top:24px;">
+        <div class="chart-title">Platform Performance Breakdown — Gulf Campaigns</div>
+        <div class="chart-sub">Average ROAS (Return on Ad Spend) per platform, GCC market, Q4 2024 – Q1 2025</div>
+        <div class="chart-wrap">
+          <canvas id="platformChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI ANALYSIS -->
+  <section id="roi" style="background: linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.02) 50%, transparent 100%);">
+    <div class="container">
+      <div class="roi-section-header reveal">
+        <div>
+          <div class="section-label">Financial Impact</div>
+          <h2 class="section-title">The ROI Case<br>for AI Advertising</h2>
+          <p class="section-sub">Below is a realistic model for a $50,000/month ad budget — showing what clients typically achieve with NEXUS AI versus running ads in-house or with a traditional agency.</p>
+        </div>
+        <div style="text-align:center;">
+          <div class="roi-big-number">4.8×</div>
+          <div style="font-size:15px; color:var(--text-muted); margin-top:8px;">Average ROI multiple<br>achieved by our clients</div>
+        </div>
+      </div>
+
+      <div class="roi-table-wrap reveal">
+        <table class="roi-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>In-House Team</th>
+              <th>Traditional Agency</th>
+              <th>NEXUS AI</th>
+              <th>Your Gain vs. Traditional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monthly Ad Budget</td>
+              <td>$50,000</td>
+              <td>$50,000</td>
+              <td>$50,000</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Management / Platform Fee</td>
+              <td>$12,000 (salaries)</td>
+              <td class="roi-negative">$8,500 (17%)</td>
+              <td class="roi-positive">$4,500 (9%)</td>
+              <td class="roi-positive">+$4,000 saved</td>
+            </tr>
+            <tr>
+              <td>Average ROAS</td>
+              <td>1.8×</td>
+              <td>2.4×</td>
+              <td class="roi-positive">4.8×</td>
+              <td class="roi-positive">+100% more revenue</td>
+            </tr>
+            <tr>
+              <td>Monthly Revenue Generated</td>
+              <td>$90,000</td>
+              <td>$120,000</td>
+              <td class="roi-positive">$240,000</td>
+              <td class="roi-positive">+$120,000</td>
+            </tr>
+            <tr>
+              <td>Net Profit (after ad + mgmt fees)</td>
+              <td>$28,000</td>
+              <td>$61,500</td>
+              <td class="roi-positive">$185,500</td>
+              <td class="roi-positive">+$124,000/mo</td>
+            </tr>
+            <tr>
+              <td>Cost Per Acquisition (CPA)</td>
+              <td>$48</td>
+              <td>$32</td>
+              <td class="roi-positive">$14</td>
+              <td class="roi-positive">56% lower CPA</td>
+            </tr>
+            <tr>
+              <td>Time to Optimize Campaigns</td>
+              <td>4–6 weeks</td>
+              <td>2–3 weeks</td>
+              <td class="roi-positive">24–72 hours</td>
+              <td class="roi-positive">10× faster</td>
+            </tr>
+            <tr>
+              <td>Gulf-specific audience data</td>
+              <td class="roi-negative">❌ No</td>
+              <td class="roi-negative">⚠️ Limited</td>
+              <td class="roi-positive">✅ Proprietary GCC</td>
+              <td class="roi-positive">Exclusive advantage</td>
+            </tr>
+            <tr>
+              <td>Arabic language AI creatives</td>
+              <td class="roi-negative">❌ No</td>
+              <td>✅ Manual</td>
+              <td class="roi-positive">✅ AI-generated, A/B tested</td>
+              <td class="roi-positive">Higher engagement rate</td>
+            </tr>
+            <tr>
+              <td><strong>Annual Net Revenue Difference</strong></td>
+              <td>$336,000</td>
+              <td>$738,000</td>
+              <td class="roi-positive"><strong>$2,226,000</strong></td>
+              <td class="roi-positive"><strong>+$1,488,000/yr</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Competitive Comparison -->
+      <div style="margin-top:60px;" class="reveal">
+        <div class="section-label">Competitive Edge</div>
+        <h3 class="section-title" style="font-size:36px;">How We Compare</h3>
+      </div>
+      <div class="compare-table-wrap reveal">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Typical Agency</th>
+              <th>Freelancer</th>
+              <th class="highlight">NEXUS AI ⭐</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gulf market expertise</td>
+              <td>Partial <span class="vs-badge bad">Limited</span></td>
+              <td>Rare <span class="vs-badge bad">Rare</span></td>
+              <td class="highlight">Deep GCC expertise <span class="vs-badge">Expert</span></td>
+            </tr>
+            <tr>
+              <td>AI-powered optimization</td>
+              <td>Basic tools <span class="vs-badge bad">Manual</span></td>
+              <td>Manual <span class="vs-badge bad">Manual</span></td>
+              <td class="highlight">Proprietary ML platform <span class="vs-badge">AI-Native</span></td>
+            </tr>
+            <tr>
+              <td>Arabic content & targeting</td>
+              <td>Extra charge</td>
+              <td>Extra charge</td>
+              <td class="highlight">Included <span class="vs-badge">Included</span></td>
+            </tr>
+            <tr>
+              <td>Real-time campaign adjustment</td>
+              <td>Weekly/bi-weekly</td>
+              <td>On request</td>
+              <td class="highlight">24/7 automated + human <span class="vs-badge">Always On</span></td>
+            </tr>
+            <tr>
+              <td>Reporting transparency</td>
+              <td>Monthly PDF</td>
+              <td>Ad-hoc</td>
+              <td class="highlight">Live dashboard, 24/7 <span class="vs-badge">Real-Time</span></td>
+            </tr>
+            <tr>
+              <td>Cross-GCC coordination</td>
+              <td>Limited</td>
+              <td>No</td>
+              <td class="highlight">All 6 GCC nations <span class="vs-badge">Full GCC</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPPORTUNITY COST -->
+  <section id="opportunity" style="background: linear-gradient(180deg, transparent 0%, rgba(255,76,106,0.03) 50%, transparent 100%);">
+    <div class="container">
+      <div class="reveal" style="max-width:640px;">
+        <div class="section-label">The Cost of Waiting</div>
+        <h2 class="section-title">What Inaction<br>Actually Costs</h2>
+        <p class="section-sub">Every month without AI-powered advertising is revenue your competitors are capturing. Here's the real cost of delay — modeled on a client with $50K/month ad spend.</p>
+      </div>
+      <div class="opp-grid reveal">
+        <div class="glass-card opp-card">
+          <div class="opp-year">Year 1 — Cost of Delay</div>
+          <div class="opp-loss">$1.49M</div>
+          <div class="opp-desc">Lost net revenue versus a competitor using NEXUS AI for 12 months at $50K/mo ad spend. That's market share they've captured, customers you didn't convert, and brand equity you didn't build.</div>
+          <div class="opp-bar"><div class="opp-bar-fill" style="width:33%"></div></div>
+        </div>
+        <div class="glass-card opp-card">
+          <div class="opp-year">Year 2 — Compounding Loss</div>
+          <div class="opp-loss">$3.8M</div>
+          <div class="opp-desc">Compounding effect: retargeting audiences built by competitors, inflated CPAs from lost data signals, reduced organic authority, and customer lifetime value you'll never recover from Year 1.</div>
+          <div class="opp-bar"><div class="opp-bar-fill" style="width:67%"></div></div>
+        </div>
+        <div class="glass-card opp-card">
+          <div class="opp-year">Year 3 — Market Position</div>
+          <div class="opp-loss">$7.2M+</div>
+          <div class="opp-desc">By Year 3, competitors have built insurmountable data advantages, audience pools, and brand recall. This is the point where catching up requires 3–4× the spend. Prevention is exponentially cheaper than catch-up.</div>
+          <div class="opp-bar"><div class="opp-bar-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <div class="glass-card-gold reveal" style="padding:48px; margin-top:32px; border-radius:20px;">
+        <div style="display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center;">
+          <div>
+            <div class="section-label" style="margin-bottom:12px;">Gulf Market Context</div>
+            <h3 style="font-family:'Syne',sans-serif; font-size:24px; font-weight:800; margin-bottom:16px; letter-spacing:-0.5px;">The Gulf digital economy is not waiting</h3>
+            <p style="font-size:15px; color:var(--text-muted); line-height:1.7;">Saudi Arabia's Vision 2030 is driving an unprecedented surge in digital commerce and consumer spending. The GCC digital advertising market is growing at 18.4% CAGR — faster than North America and Europe combined. The brands investing in AI-powered Gulf strategies today will dominate the next decade.</p>
+          </div>
+          <div style="text-align:center; min-width:160px;">
+            <div style="font-family:'Syne',sans-serif; font-size:52px; font-weight:800; background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">18.4%</div>
+            <div style="font-size:13px; color:var(--text-muted);">GCC Digital Ad<br>Market CAGR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="pricing-intro reveal">
+        <div class="section-label">Investment Plans</div>
+        <h2 class="section-title">Transparent<br>Pricing Plans</h2>
+        <p class="section-sub" style="margin: 0 auto 32px;">Choose the level of AI intelligence that matches your growth ambitions. All plans include Gulf market expertise and Arabic language support.</p>
+        <div class="pricing-toggle">
+          <button class="toggle-btn active" onclick="togglePricing('monthly', this)">Monthly</button>
+          <button class="toggle-btn" onclick="togglePricing('annual', this)">Annual <span style="color:var(--green-accent);font-size:11px;"> Save 20%</span></button>
+        </div>
+      </div>
+
+      <div class="pricing-grid reveal">
+        <!-- STARTER -->
+        <div class="glass-card pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount" data-monthly="1,990" data-annual="1,592">1,990</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="pricing-desc">Perfect for SMEs entering Gulf digital advertising. AI-powered campaigns on 2 platforms with monthly optimization cycles.</p>
+          <div class="pricing-divider"></div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Up to $15,000 ad spend managed</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>2 advertising platforms</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>AI audience targeting</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Arabic & English creatives</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Monthly performance report</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>2 GCC markets</div>
+          <div class="pricing-feature"><span class="feature-check no">—</span>Predictive analytics dashboard</div>
+          <div class="pricing-feature"><span class="feature-check no">—</span>Dedicated account manager</div>
+          <div class="pricing-feature"><span class="feature-check no">—</span>Cross-GCC coordination</div>
+          <button class="pricing-cta outline-cta">Get Started</button>
+        </div>
+
+        <!-- GROWTH (FEATURED) -->
+        <div class="glass-card pricing-card featured">
+          <div class="pricing-popular">Most Popular</div>
+          <div class="pricing-tier">Growth</div>
+          <div class="pricing-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount" data-monthly="4,990" data-annual="3,992">4,990</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="pricing-desc">The smart choice for scaling businesses. Full AI optimization suite with real-time dashboards and dedicated Gulf strategy support.</p>
+          <div class="pricing-divider"></div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Up to $75,000 ad spend managed</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>All major ad platforms</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Advanced AI audience modeling</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Dynamic creative optimization</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Real-time analytics dashboard</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>All 6 GCC markets</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Predictive performance modeling</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Dedicated account manager</div>
+          <div class="pricing-feature"><span class="feature-check no">—</span>Custom AI model training</div>
+          <button class="pricing-cta primary-cta">Start Growing</button>
+        </div>
+
+        <!-- ENTERPRISE -->
+        <div class="glass-card pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount" data-monthly="12,500" data-annual="10,000">12,500</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="pricing-desc">For regional brands and multinationals. Custom AI models, white-glove service, and full GCC market domination strategy.</p>
+          <div class="pricing-divider"></div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Unlimited ad spend managed</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>All platforms + exclusives</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Custom AI model training</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Full DCO + video automation</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Executive reporting suite</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>All 6 GCC + international</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Proprietary data enrichment</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Senior strategist + team</div>
+          <div class="pricing-feature included"><span class="feature-check yes">✓</span>Custom AI model training</div>
+          <button class="pricing-cta outline-cta">Contact Sales</button>
+        </div>
+      </div>
+
+      <!-- ADD-ONS -->
+      <div class="reveal" style="margin-top:60px;">
+        <div class="section-label">Enhance Your Plan</div>
+        <h3 style="font-family:'Syne',sans-serif; font-size:28px; font-weight:800; margin-bottom:8px; letter-spacing:-0.5px;">Power-Up Add-Ons</h3>
+        <p style="font-size:15px; color:var(--text-muted);">Available as additions to any plan. Priced monthly.</p>
+      </div>
+      <div class="addons-grid reveal">
+        <div class="glass-card addon-card">
+          <div class="addon-icon">🎬</div>
+          <div class="addon-name">AI Video Ads</div>
+          <div class="addon-price">$890/mo</div>
+          <div class="addon-desc">AI-generated video creatives in Arabic & English, auto-optimized for each platform format and Gulf audience preferences.</div>
+        </div>
+        <div class="glass-card addon-card">
+          <div class="addon-icon">📍</div>
+          <div class="addon-name">Hyperlocal Targeting</div>
+          <div class="addon-price">$490/mo</div>
+          <div class="addon-desc">City-level, mall-level, and neighborhood-level targeting in Riyadh, Dubai, Doha, Kuwait City, and beyond.</div>
+        </div>
+        <div class="glass-card addon-card">
+          <div class="addon-icon">💬</div>
+          <div class="addon-name">WhatsApp Ad Funnels</div>
+          <div class="addon-price">$690/mo</div>
+          <div class="addon-desc">Click-to-WhatsApp campaigns with AI-powered lead nurturing sequences. The #1 closing channel in the GCC.</div>
+        </div>
+        <div class="glass-card addon-card">
+          <div class="addon-icon">🕌</div>
+          <div class="addon-name">Ramadan Campaign Suite</div>
+          <div class="addon-price">$1,290/mo</div>
+          <div class="addon-desc">Specialized AI campaigns for Ramadan, Eid, and national holidays — the highest-spend periods in the Gulf calendar.</div>
+        </div>
+      </div>
+
+      <!-- ROI Guarantee Banner -->
+      <div class="glass-card-gold reveal" style="padding:40px 48px; margin-top:48px; border-radius:20px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Syne',sans-serif; font-size:22px; font-weight:800; margin-bottom:8px;">🛡️ Our ROI Guarantee</div>
+          <p style="font-size:15px; color:var(--text-muted); max-width:520px; line-height:1.6;">If we don't achieve a minimum 2× ROAS within your first 90 days, we'll work for free until we do. That's how confident we are in our technology and your results.</p>
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Claim Your Guarantee</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" style="background: linear-gradient(180deg, transparent 0%, rgba(0,229,255,0.02) 50%, transparent 100%);">
+    <div class="container">
+      <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 20px;">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">From Onboarding<br>to Results in 72 Hours</h2>
+      </div>
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-title">Discovery Call</div>
+          <div class="step-desc">30-min strategy session to understand your goals, budget, target audience, and Gulf market focus.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-title">AI Audit & Plan</div>
+          <div class="step-desc">We audit your current digital presence and build a custom Gulf AI advertising strategy with projected KPIs.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-title">Campaign Build</div>
+          <div class="step-desc">Our AI generates creatives, audience segments, and bidding strategies. All approved by your team before launch.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-title">Launch & Learn</div>
+          <div class="step-desc">Campaigns go live with real-time AI monitoring. The algorithm begins learning within hours of first data.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">05</div>
+          <div class="step-title">Scale & Report</div>
+          <div class="step-desc">Weekly AI optimization reports, budget scaling recommendations, and quarterly strategic reviews with your team.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="reveal">
+          <div class="section-label">Why NEXUS AI</div>
+          <h2 class="section-title">Built for the<br>Gulf. Proven<br>Everywhere.</h2>
+          <p style="font-size:16px; color:var(--text-muted); line-height:1.7; margin-top:20px;">We didn't just add 'Gulf' to our pitch deck. We built proprietary Arabic NLP models, partnered with GCC data providers, and trained our algorithms on 3 years of Gulf-specific consumer data. This is our only market — and it shows.</p>
+        </div>
+        <div class="reveal">
+          <div class="why-metric">
+            <div class="why-metric-icon">⚡</div>
+            <div>
+              <div class="why-metric-val">72hrs</div>
+              <div class="why-metric-label">Average time from onboarding to first live campaign. Competitors take 2–4 weeks.</div>
+            </div>
+          </div>
+          <div class="why-metric">
+            <div class="why-metric-icon">🎯</div>
+            <div>
+              <div class="why-metric-val">200+</div>
+              <div class="why-metric-label">Gulf-specific audience segments in our proprietary data platform. No other agency has this.</div>
+            </div>
+          </div>
+          <div class="why-metric">
+            <div class="why-metric-icon">📈</div>
+            <div>
+              <div class="why-metric-val">56%</div>
+              <div class="why-metric-label">Average reduction in Cost Per Acquisition within the first 90 days for new clients.</div>
+            </div>
+          </div>
+          <div class="why-metric">
+            <div class="why-metric-icon">🌍</div>
+            <div>
+              <div class="why-metric-val">14 Languages</div>
+              <div class="why-metric-label">Arabic dialects and language variants our AI handles, covering every GCC nation's nuances.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" style="background: linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.02) 50%, transparent 100%);">
+    <div class="container">
+      <div class="reveal" style="text-align:center; max-width:540px; margin:0 auto 20px;">
+        <div class="section-label">Client Results</div>
+        <h2 class="section-title">What Gulf Leaders<br>Are Saying</h2>
+      </div>
+      <div class="testimonial-grid reveal">
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Within 60 days, NEXUS AI reduced our cost per lead in Saudi Arabia by 48% while tripling our conversion volume. The AI understands our market better than agencies we've used for years.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👔</div>
+            <div>
+              <div class="author-name">Mohammed Al-Rashidi</div>
+              <div class="author-role">CMO, Retail Group — Riyadh, KSA</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">We were skeptical about AI replacing our human team. Then NEXUS delivered 5.2× ROAS in our first quarter in Dubai. Now AI is our most important marketing asset. The Gulf data advantage is real.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩‍💼</div>
+            <div>
+              <div class="author-name">Sarah Al-Mansouri</div>
+              <div class="author-role">Head of Growth, Fintech Startup — Dubai, UAE</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Expanding from Kuwait to all 6 GCC markets simultaneously seemed impossible. NEXUS AI made it seamless — localized creatives, market-specific audiences, all managed from one dashboard. Exceptional.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">🏢</div>
+            <div>
+              <div class="author-name">Khalid Al-Sabah</div>
+              <div class="author-role">CEO, F&B Chain — Kuwait City, Kuwait</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta" id="contact">
+    <div class="footer-cta-orb"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="reveal">
+        <div class="section-label" style="display:block; text-align:center; margin-bottom:20px;">Ready to Dominate the Gulf?</div>
+        <h2 class="footer-cta-title">
+          Start Capturing<br>Gulf Revenue <span style="background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Today</span>
+        </h2>
+        <p class="footer-cta-sub">Book a free 30-minute strategy session. We'll analyze your current campaigns<br>and show you exactly what NEXUS AI can achieve for your business.</p>
+        <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-primary" style="font-size:14px; padding:18px 48px;">Book Free Strategy Call</button>
+          <button class="btn-outline" style="font-size:14px; padding:17px 40px;">Download Media Kit</button>
+        </div>
+        <div class="footer-contact-grid">
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">hello@nexusai.ae</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📱</div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-val">+971 50 000 0000</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-label">Headquarters</div>
+            <div class="contact-item-val">Dubai, UAE · Riyadh, KSA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER BAR -->
+  <div class="container">
+    <footer>
+      <div class="footer-copy">© 2025 NEXUS AI. All rights reserved. Dubai, UAE · Riyadh, KSA</div>
+      <div class="nav-logo" style="font-size:16px;">NEXUS AI</div>
+    </footer>
+  </div>
+
+</div><!-- end .page -->
+
+<script>
+// ── CHART DEFAULTS ──
+Chart.defaults.color = 'rgba(240,238,232,0.55)';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+Chart.defaults.font.family = 'DM Sans';
+
+const gold = '#D4AF37';
+const goldLight = '#F0D060';
+const cyan = '#00E5FF';
+const red = '#FF4C6A';
+const green = '#00D68F';
+const goldPale = 'rgba(212,175,55,0.12)';
+
+// 1. ROI BAR CHART
+new Chart(document.getElementById('roiBarChart'), {
+  type: 'bar',
+  data: {
+    labels: ['E-commerce', 'Real Estate', 'Finance', 'F&B', 'Healthcare', 'Automotive'],
+    datasets: [
+      {
+        label: 'Traditional Agency',
+        data: [2.1, 1.8, 2.4, 2.0, 1.9, 2.2],
+        backgroundColor: 'rgba(255,255,255,0.1)',
+        borderColor: 'rgba(255,255,255,0.2)',
+        borderWidth: 1,
+        borderRadius: 6,
+      },
+      {
+        label: 'NEXUS AI',
+        data: [5.2, 4.3, 5.8, 4.6, 4.1, 5.0],
+        backgroundColor: (ctx) => {
+          const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 300);
+          g.addColorStop(0, 'rgba(212,175,55,0.85)');
+          g.addColorStop(1, 'rgba(212,175,55,0.3)');
+          return g;
+        },
+        borderColor: gold,
+        borderWidth: 1,
+        borderRadius: 6,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16 } } },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { callback: v => v + '×' },
+        grid: { color: 'rgba(255,255,255,0.04)' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 2. MARKET GROWTH CHART
+new Chart(document.getElementById('marketGrowthChart'), {
+  type: 'line',
+  data: {
+    labels: ['2021', '2022', '2023', '2024', '2025E', '2026E'],
+    datasets: [
+      {
+        label: 'GCC Digital Ad Market ($B)',
+        data: [4.8, 5.7, 6.9, 8.2, 9.7, 11.5],
+        borderColor: gold,
+        borderWidth: 2.5,
+        fill: true,
+        backgroundColor: (ctx) => {
+          const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 280);
+          g.addColorStop(0, 'rgba(212,175,55,0.2)');
+          g.addColorStop(1, 'rgba(212,175,55,0)');
+          return g;
+        },
+        pointBackgroundColor: gold,
+        pointRadius: 5,
+        tension: 0.4
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16 } } },
+    scales: {
+      y: {
+        ticks: { callback: v => '$' + v + 'B' },
+        grid: { color: 'rgba(255,255,255,0.04)' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 3. CPA CHART
+new Chart(document.getElementById('cpaChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'],
+    datasets: [
+      {
+        label: 'Manual Campaign CPA Index',
+        data: [100, 98, 95, 97, 96, 95],
+        backgroundColor: 'rgba(255,76,106,0.3)',
+        borderColor: red,
+        borderWidth: 1,
+        borderRadius: 6,
+      },
+      {
+        label: 'AI Campaign CPA Index',
+        data: [100, 82, 65, 52, 44, 38],
+        backgroundColor: (ctx) => {
+          const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 280);
+          g.addColorStop(0, 'rgba(0,214,143,0.7)');
+          g.addColorStop(1, 'rgba(0,214,143,0.2)');
+          return g;
+        },
+        borderColor: green,
+        borderWidth: 1,
+        borderRadius: 6,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16 } } },
+    scales: {
+      y: {
+        beginAtZero: false, min: 0,
+        ticks: { callback: v => v },
+        grid: { color: 'rgba(255,255,255,0.04)' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 4. REVENUE GROWTH CHART
+new Chart(document.getElementById('revenueChart'), {
+  type: 'line',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [
+      {
+        label: 'Growth Plan',
+        data: [100, 115, 133, 155, 181, 210, 244, 283, 328, 380, 440, 510],
+        borderColor: gold,
+        borderWidth: 2,
+        fill: false,
+        pointRadius: 3,
+        tension: 0.4
+      },
+      {
+        label: 'Enterprise Plan',
+        data: [100, 122, 150, 184, 226, 277, 340, 417, 511, 627, 769, 943],
+        borderColor: cyan,
+        borderWidth: 2,
+        fill: false,
+        pointRadius: 3,
+        tension: 0.4
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16 } } },
+    scales: {
+      y: {
+        ticks: { callback: v => v + '%' },
+        grid: { color: 'rgba(255,255,255,0.04)' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 5. PLATFORM ROAS CHART
+new Chart(document.getElementById('platformChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Google Search', 'Meta (FB/IG)', 'Snapchat', 'TikTok', 'Twitter/X', 'Programmatic Display', 'YouTube', 'LinkedIn'],
+    datasets: [
+      {
+        label: 'Industry Avg ROAS',
+        data: [2.8, 2.1, 1.9, 2.4, 1.6, 1.8, 2.2, 1.5],
+        backgroundColor: 'rgba(255,255,255,0.08)',
+        borderColor: 'rgba(255,255,255,0.15)',
+        borderWidth: 1,
+        borderRadius: 6,
+      },
+      {
+        label: 'NEXUS AI ROAS (Gulf)',
+        data: [6.2, 5.1, 4.8, 5.6, 3.8, 4.2, 5.4, 3.6],
+        backgroundColor: (ctx) => {
+          const colors = [gold, goldLight, '#E8C840', gold, goldLight, '#E8C840', gold, goldLight];
+          const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 320);
+          g.addColorStop(0, 'rgba(212,175,55,0.85)');
+          g.addColorStop(1, 'rgba(212,175,55,0.3)');
+          return g;
+        },
+        borderColor: gold,
+        borderWidth: 1,
+        borderRadius: 6,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16 } } },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { callback: v => v + '×' },
+        grid: { color: 'rgba(255,255,255,0.04)' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── PRICING TOGGLE ──
+function togglePricing(period, btn) {
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.price-amount').forEach(el => {
+    el.textContent = period === 'monthly' ? el.dataset.monthly : el.dataset.annual;
+  });
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate opportunity cost bars
+      if (e.target.querySelector) {
+        e.target.querySelectorAll('.opp-bar-fill').forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0';
+          setTimeout(() => bar.style.width = width, 100);
+        });
+      }
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── ANIMATED COUNTER ──
+function animateCounter(el, target, suffix='', duration=2000) {
+  const start = performance.now();
+  const from = 0;
+  const update = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(from + (target - from) * eased) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+</script>
+</body>
+</html>
